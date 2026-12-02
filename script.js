@@ -1292,9 +1292,12 @@ createIconButton({ id: 'muteBtn', image: 'mute.png', pressedImage: 'mutepressed.
 const bbBtn = createIconButton({ id: 'bbBtn', image: 'gregkey.png', pressedImage: 'gregkeypressed.png', onClick: toggleGregHead, topOffset: '68px', rightOffset: 'calc(50% - var(--icon-size) / 2)' });
 
 // Turn off test mode to use the visitor's local midnight–6 a.m. window.
+// Temporarily unplug Greg availability, activation, and background loading.
+// Set this to true when ready to restore the preserved Greg interface.
+const gregEnabled = false;
 const gregTestMode = true;
 function gregAvailable() {
-  return gregTestMode || new Date().getHours() < 6;
+  return gregEnabled && (gregTestMode || new Date().getHours() < 6);
 }
 
 function updateGregVisibility() {
